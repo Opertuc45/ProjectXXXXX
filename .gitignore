@@ -1,6 +1,19 @@
-/.idea/
+# IntelliJ IDEA
+.idea/
 *.iml
-/out/
-/target/
+*.iws
+*.ipr
+out/
+
+# Compiled Java
 *.class
+target/
+
+# H2 database files
+db/
+*.mv.db
+*.lock.db
+*.trace.db
+
+# Logs
 *.log
