@@ -26,6 +26,9 @@ public class Main {
         server.createContext("/admin/products/edit", new AdminProductEditHandler());
         server.createContext("/admin/products/delete", new AdminProductDeleteHandler());
 
+        // Обработчик для CSS (статический файл)
+        server.createContext("/style.css", new StaticHandler());
+
         server.setExecutor(null);
         server.start();
         System.out.println("Server started on http://localhost:8080/login");

@@ -20,19 +20,33 @@ public class AdminUserCreateHandler extends BaseHandler {
         if ("GET".equalsIgnoreCase(method)) {
             String form = "<!DOCTYPE html>\n" +
                     "<html>\n" +
-                    "<head><title>Create User</title></head>\n" +
+                    "<head>\n" +
+                    "    <title>Create User</title>\n" +
+                    "    <link rel=\"stylesheet\" href=\"/style.css\">\n" +
+                    "</head>\n" +
                     "<body>\n" +
+                    "<div class=\"container\">\n" +
+                    "    <div class=\"nav-bar\">\n" +
+                    "        <div class=\"nav-left\">\n" +
+                    "            <a href=\"/admin/users\">Users</a>\n" +
+                    "            <a href=\"/admin/products\">Products</a>\n" +
+                    "        </div>\n" +
+                    "        <div class=\"nav-right\">\n" +
+                    "            <a href=\"/logout\" class=\"logout-btn\">Logout</a>\n" +
+                    "        </div>\n" +
+                    "    </div>\n" +
                     "    <h2>Create New User</h2>\n" +
                     "    <form method=\"post\">\n" +
-                    "        Username: <input type=\"text\" name=\"username\" required><br>\n" +
-                    "        Password: <input type=\"password\" name=\"password\" required><br>\n" +
-                    "        Role: <select name=\"role\">\n" +
+                    "        <label>Username: <input type=\"text\" name=\"username\" required></label>\n" +
+                    "        <label>Password: <input type=\"password\" name=\"password\" required></label>\n" +
+                    "        <label>Role: <select name=\"role\">\n" +
                     "            <option value=\"USER\">USER</option>\n" +
                     "            <option value=\"ADMIN\">ADMIN</option>\n" +
-                    "        </select><br>\n" +
+                    "        </select></label>\n" +
                     "        <button type=\"submit\">Create</button>\n" +
                     "    </form>\n" +
-                    "    <a href=\"/admin/users\">Back</a>\n" +
+                    "    <a href=\"/admin/users\" class=\"back-link\">Back</a>\n" +
+                    "</div>\n" +
                     "</body>\n" +
                     "</html>";
             sendResponse(exchange, 200, form);

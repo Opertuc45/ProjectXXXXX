@@ -20,15 +20,29 @@ public class AdminProductCreateHandler extends BaseHandler {
         if ("GET".equalsIgnoreCase(method)) {
             String form = "<!DOCTYPE html>\n" +
                     "<html>\n" +
-                    "<head><title>Create Product</title></head>\n" +
+                    "<head>\n" +
+                    "    <title>Create Product</title>\n" +
+                    "    <link rel=\"stylesheet\" href=\"/style.css\">\n" +
+                    "</head>\n" +
                     "<body>\n" +
+                    "<div class=\"container\">\n" +
+                    "    <div class=\"nav-bar\">\n" +
+                    "        <div class=\"nav-left\">\n" +
+                    "            <a href=\"/admin/users\">Users</a>\n" +
+                    "            <a href=\"/admin/products\">Products</a>\n" +
+                    "        </div>\n" +
+                    "        <div class=\"nav-right\">\n" +
+                    "            <a href=\"/logout\" class=\"logout-btn\">Logout</a>\n" +
+                    "        </div>\n" +
+                    "    </div>\n" +
                     "    <h2>Create New Product</h2>\n" +
                     "    <form method=\"post\">\n" +
-                    "        Name: <input type=\"text\" name=\"name\" required><br>\n" +
-                    "        Price: <input type=\"number\" step=\"0.01\" name=\"price\" required><br>\n" +
+                    "        <label>Name: <input type=\"text\" name=\"name\" required></label>\n" +
+                    "        <label>Price: <input type=\"number\" step=\"0.01\" name=\"price\" required></label>\n" +
                     "        <button type=\"submit\">Create</button>\n" +
                     "    </form>\n" +
-                    "    <a href=\"/admin/products\">Back</a>\n" +
+                    "    <a href=\"/admin/products\" class=\"back-link\">Back</a>\n" +
+                    "</div>\n" +
                     "</body>\n" +
                     "</html>";
             sendResponse(exchange, 200, form);

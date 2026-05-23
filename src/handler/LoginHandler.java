@@ -21,7 +21,9 @@ public class LoginHandler extends BaseHandler {
             String form = "<!DOCTYPE html>\n" +
                     "<html>\n" +
                     "<head><title>Login</title></head>\n" +
+                    "<link rel=\"stylesheet\" href=\"/style.css\">\n" +
                     "<body>\n" +
+                    "    <div class=\"container\">\n" +
                     "    <h2>Login</h2>\n" +
                     "    <form method=\"post\">\n" +
                     "        <label>Username: <input type=\"text\" name=\"username\" required></label><br>\n" +

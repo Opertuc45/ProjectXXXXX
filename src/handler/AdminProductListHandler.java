@@ -19,28 +19,52 @@ public class AdminProductListHandler extends BaseHandler {
         try {
             List<Product> products = productDao.getAll();
             StringBuilder sb = new StringBuilder();
-            sb.append("<!DOCTYPE html><html><head><title>Admin - Products</title></head><body>");
-            sb.append("<h1>Products</h1><a href='/admin/products/create'>Create New Product</a> | ");
-            sb.append("<a href='/admin/users'>Manage Users</a> | ");
-            sb.append("<a href='/logout'>Logout</a><hr>");
-            sb.append("<table border='1'>");
-            sb.append("<tr><th>ID</th><th>Name</th><th>Price</th><th>Actions</th></tr>");
+            sb.append("<!DOCTYPE html>\n");
+            sb.append("<html>\n");
+            sb.append("<head>\n");
+            sb.append("    <title>Admin - Products</title>\n");
+            sb.append("    <link rel=\"stylesheet\" href=\"/style.css\">\n");
+            sb.append("</head>\n");
+            sb.append("<body>\n");
+            sb.append("<div class=\"container\">\n");
+            sb.append("    <div class=\"nav-bar\">\n");
+            sb.append("        <div class=\"nav-left\">\n");
+            sb.append("            <a href=\"/admin/users\">Users</a>\n");
+            sb.append("            <a href=\"/admin/products\">Products</a>\n");
+            sb.append("        </div>\n");
+            sb.append("        <div class=\"nav-right\">\n");
+            sb.append("            <a href=\"/logout\" class=\"logout-btn\">Logout</a>\n");
+            sb.append("        </div>\n");
+            sb.append("    </div>\n");
+            sb.append("    <h1>Products</h1>\n");
+            sb.append("    <a href=\"/admin/products/create\" class=\"button\">Create New Product</a><br><br>\n");
+            sb.append("<table>\n");
+            sb.append(" <thead>\n");
+            sb.append(" <tr>\n");
+            sb.append("     <th>ID</th><th>Name</th><th>Price</th><th>Actions</th>\n");
+            sb.append(" </tr>\n");
+            sb.append(" </thead>\n");
+            sb.append(" <tbody>\n");
             for (Product p : products) {
-                sb.append("<tr>");
-                sb.append("<td>").append(p.getId()).append("</td>");
-                sb.append("<td>").append(escapeHtml(p.getName())).append("</td>");
-                sb.append("<td>").append(p.getPrice()).append("</td>");
-                sb.append("<td>");
-                sb.append("<a href='/admin/products/edit?id=").append(p.getId()).append("'>Edit</a> ");
-                sb.append("<a href='/admin/products/delete?id=").append(p.getId()).append("' onclick='return confirm(\"Delete?\")'>Delete</a>");
-                sb.append("</td>");
-                sb.append("</tr>");
+                sb.append("        <tr>\n");
+                sb.append("            <td>").append(p.getId()).append("</td>\n");
+                sb.append("            <td>").append(escapeHtml(p.getName())).append("</td>\n");
+                sb.append("            <td>").append(p.getPrice()).append("</td>\n");
+                sb.append("            <td>\n");
+                sb.append("                <a href=\"/admin/products/edit?id=").append(p.getId()).append("\">Edit</a>\n");
+                sb.append("                <a href=\"/admin/products/delete?id=").append(p.getId()).append("\" onclick='return confirm(\"Delete product?\");'>Delete</a>\n");
+                sb.append("            </td>\n");
+                sb.append("        </tr>\n");
             }
-            sb.append("</table></body></html>");
+            sb.append(" </tbody>\n");
+            sb.append("</table>\n");;
+            sb.append("</div>\n");
+            sb.append("</body>\n");
+            sb.append("</html>");
             sendResponse(exchange, 200, sb.toString());
         } catch (SQLException e) {
             e.printStackTrace();
-            sendResponse(exchange, 500, "DB error");
+            sendResponse(exchange, 500, "Database error");
         }
     }
 }

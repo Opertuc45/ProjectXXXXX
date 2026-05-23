@@ -18,8 +18,8 @@ public class AdminProductEditHandler extends BaseHandler {
 
         String method = exchange.getRequestMethod();
         if ("GET".equalsIgnoreCase(method)) {
-            Map<String, String> params = parseQueryParams(exchange.getRequestURI().getQuery());
-            String idStr = params.get("id");
+            Map<String, String> queryParams = parseQueryParams(exchange.getRequestURI().getQuery());
+            String idStr = queryParams.get("id");
             if (idStr == null) {
                 sendResponse(exchange, 400, "Missing id");
                 return;
@@ -33,16 +33,30 @@ public class AdminProductEditHandler extends BaseHandler {
                 }
                 String form = "<!DOCTYPE html>\n" +
                         "<html>\n" +
-                        "<head><title>Edit Product</title></head>\n" +
+                        "<head>\n" +
+                        "    <title>Edit Product</title>\n" +
+                        "    <link rel=\"stylesheet\" href=\"/style.css\">\n" +
+                        "</head>\n" +
                         "<body>\n" +
+                        "<div class=\"container\">\n" +
+                        "    <div class=\"nav-bar\">\n" +
+                        "        <div class=\"nav-left\">\n" +
+                        "            <a href=\"/admin/users\">Users</a>\n" +
+                        "            <a href=\"/admin/products\">Products</a>\n" +
+                        "        </div>\n" +
+                        "        <div class=\"nav-right\">\n" +
+                        "            <a href=\"/logout\" class=\"logout-btn\">Logout</a>\n" +
+                        "        </div>\n" +
+                        "    </div>\n" +
                         "    <h2>Edit Product</h2>\n" +
                         "    <form method=\"post\">\n" +
                         "        <input type=\"hidden\" name=\"id\" value=\"" + product.getId() + "\">\n" +
-                        "        Name: <input type=\"text\" name=\"name\" value=\"" + escapeHtml(product.getName()) + "\" required><br>\n" +
-                        "        Price: <input type=\"number\" step=\"0.01\" name=\"price\" value=\"" + product.getPrice() + "\" required><br>\n" +
+                        "        <label>Name: <input type=\"text\" name=\"name\" value=\"" + escapeHtml(product.getName()) + "\" required></label>\n" +
+                        "        <label>Price: <input type=\"number\" step=\"0.01\" name=\"price\" value=\"" + product.getPrice() + "\" required></label>\n" +
                         "        <button type=\"submit\">Update</button>\n" +
                         "    </form>\n" +
-                        "    <a href=\"/admin/products\">Back</a>\n" +
+                        "    <a href=\"/admin/products\" class=\"back-link\">Back</a>\n" +
+                        "</div>\n" +
                         "</body>\n" +
                         "</html>";
                 sendResponse(exchange, 200, form);
